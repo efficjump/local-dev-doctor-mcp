@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "local-dev-doctor-mcp"
+version = "0.1.0"
+description = "Evidence-first local development environment diagnostics for MCP clients"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "efficjump" }]
+keywords = ["mcp", "developer-experience", "diagnostics", "local-development", "ai-agents"]
+dependencies = ["mcp[cli]>=1.27,<2", "pydantic>=2.11,<3"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.17,<2", "pytest>=8.4,<9", "pytest-asyncio>=1.1,<2", "pytest-cov>=6.2,<7", "ruff>=0.12,<1"]
+
+[project.scripts]
+local-dev-doctor-mcp = "local_dev_doctor_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/efficjump/local-dev-doctor-mcp"
+Repository = "https://github.com/efficjump/local-dev-doctor-mcp"
+Issues = "https://github.com/efficjump/local-dev-doctor-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/local_dev_doctor_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+branch = true
+source = ["local_dev_doctor_mcp"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S104", "S105", "S603", "S607"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["local_dev_doctor_mcp"]

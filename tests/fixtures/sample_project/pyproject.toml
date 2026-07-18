@@ -1,0 +1,6 @@
+[project]
+name = "doctor-fixture"
+version = "0.0.0"
+
+[project.scripts]
+doctorcheck = "doctorcheck:main"

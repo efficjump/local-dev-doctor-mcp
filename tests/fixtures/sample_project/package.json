@@ -1,0 +1,8 @@
+{
+  "name": "doctor-fixture",
+  "scripts": {
+    "verify": "node --test",
+    "dev-server": "node server.js",
+    "format": "eslint --fix ."
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  api:
+    image: example/api
+    depends_on:
+      - database
+    ports:
+      - "127.0.0.1:65432:8080"
+  database:
+    image: example/database
+    ports:
+      - "65433:5432/tcp"
