@@ -1,3 +1,5 @@
+**English** | [한국어](README.ko.md)
+
 # Local Dev Doctor MCP
 
 [![CI](https://github.com/efficjump/local-dev-doctor-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/efficjump/local-dev-doctor-mcp/actions/workflows/ci.yml)
